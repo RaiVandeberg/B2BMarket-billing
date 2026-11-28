@@ -2,9 +2,11 @@ package com.e_commerce.b2bmarket.billing.domain.model.creditcard;
 
 import com.e_commerce.b2bmarket.billing.domain.model.IdGenerator;
 import lombok.*;
+import org.apache.commons.lang3.StringUtils;
 
 import java.time.OffsetDateTime;
 import java.time.OffsetTime;
+import java.util.Objects;
 import java.util.UUID;
 @Setter(AccessLevel.PRIVATE)
 @Getter
@@ -21,7 +23,6 @@ public class CreditCard {
     private Integer expMonth;
     private Integer expYear;
 
-    @Setter(AccessLevel.PUBLIC)
     private String gatewayCode;
 
     public static CreditCard brandNew(UUID customerId,
@@ -30,6 +31,15 @@ public class CreditCard {
                                       Integer expMonth,
                                       Integer expYear,
                                       String gatewayCreditCardCode) {
+
+        Objects.requireNonNull(customerId);
+        Objects.requireNonNull(expMonth);
+        Objects.requireNonNull(expYear);
+
+        if (StringUtils.isAnyBlank(lastNumber, brand, gatewayCreditCardCode)) {
+            throw new IllegalArgumentException("Last number, brand and gateway code cannot be empty");
+        }
+
         return new CreditCard(
                 IdGenerator.generateTimeBasedUUID(),
                 OffsetDateTime.now(),
@@ -41,5 +51,13 @@ public class CreditCard {
                 gatewayCreditCardCode
         );
 
+    }
+
+    public void setGatewayCode(String gatewayCode) {
+        if (StringUtils.isAnyBlank(gatewayCode)) {
+            throw new IllegalArgumentException("Gateway code cannot be empty");
+        }
+
+        this.gatewayCode = gatewayCode;
     }
 }
