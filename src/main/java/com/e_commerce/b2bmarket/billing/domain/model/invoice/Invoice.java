@@ -2,6 +2,7 @@ package com.e_commerce.b2bmarket.billing.domain.model.invoice;
 
 import com.e_commerce.b2bmarket.billing.domain.model.DomainException;
 import com.e_commerce.b2bmarket.billing.domain.model.IdGenerator;
+import jakarta.persistence.*;
 import lombok.*;
 import org.apache.logging.log4j.util.Strings;
 
@@ -14,8 +15,10 @@ import java.util.*;
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PROTECTED)
+@Entity
 public class Invoice {
 
+    @Id
     @EqualsAndHashCode.Include
     private UUID id;
     private String orderId;
@@ -28,12 +31,19 @@ public class Invoice {
 
     private BigDecimal totalAmount;
 
+    @Enumerated(EnumType.STRING)
     private InvoiceStatus status;
 
-    private PaymentSettings paymentSettings;
+    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
+    private PaymentSettings paymentSettings;;
+
+    @ElementCollection
+    @CollectionTable(name = "invoice_line_item",
+                joinColumns = @JoinColumn(name = "invoice_id"))
 
     private Set<LineItem> items = new HashSet<>();
 
+    @Embedded
     private Payer payer;
 
     private String cancelReason;
@@ -125,6 +135,7 @@ public class Invoice {
         }
 
         PaymentSettings paymentSettings = PaymentSettings.brandNew(method, creditCardId);
+        paymentSettings.setInvoice(this);
         this.setPaymentSettings(paymentSettings);
     }
 }
