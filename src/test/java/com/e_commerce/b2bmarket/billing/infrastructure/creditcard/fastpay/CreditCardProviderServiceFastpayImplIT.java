@@ -3,11 +3,23 @@ package com.e_commerce.b2bmarket.billing.infrastructure.creditcard.fastpay;
 import com.e_commerce.b2bmarket.billing.domain.model.creditcard.LimitedCreditCard;
 import com.e_commerce.b2bmarket.billing.infrastructure.AbstractFastpayIT;
 import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
 class CreditCardProviderServiceFastpayImplIT extends AbstractFastpayIT {
+
+    @BeforeAll
+    public static void beforeAll() {
+        startMock();
+    }
+
+    @AfterAll
+    public static void afterAll() {
+        stopMock();
+    }
 
     @Test
     public void shouldRegisterCreditCard() {
