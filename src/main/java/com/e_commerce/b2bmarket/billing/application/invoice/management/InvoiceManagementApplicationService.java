@@ -6,6 +6,7 @@ import com.e_commerce.b2bmarket.billing.domain.model.invoice.*;
 import com.e_commerce.b2bmarket.billing.domain.model.invoice.payment.Payment;
 import com.e_commerce.b2bmarket.billing.domain.model.invoice.payment.PaymentGatewayService;
 import com.e_commerce.b2bmarket.billing.domain.model.invoice.payment.PaymentRequest;
+import com.e_commerce.b2bmarket.billing.domain.model.invoice.payment.PaymentStatus;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -63,6 +64,13 @@ public class InvoiceManagementApplicationService {
         invoiceService.assignPayment(invoice, payment);
         invoiceRepository.saveAndFlush(invoice);
 
+    }
+
+    @Transactional
+    public void updatePaymentStatus(UUID invoiceId, PaymentStatus paymentStatus) {
+        Invoice invoice = invoiceRepository.findById(invoiceId).orElseThrow(() -> new InvoiceNotFoundException());
+        invoice.updatePaymentStatus(paymentStatus);
+        invoiceRepository.saveAndFlush(invoice);
     }
 
     private PaymentRequest toPaymentRequest(Invoice invoice) {

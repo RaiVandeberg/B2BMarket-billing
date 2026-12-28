@@ -33,5 +33,8 @@ public class B2BMarketPaymentProperties {
 
         @NotBlank
         private String privateToken;
+
+        @NotBlank
+        private String webhookUrl;
     }
 }

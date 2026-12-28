@@ -8,6 +8,7 @@ import com.e_commerce.b2bmarket.billing.domain.model.invoice.Payer;
 import com.e_commerce.b2bmarket.billing.domain.model.invoice.payment.Payment;
 import com.e_commerce.b2bmarket.billing.domain.model.invoice.payment.PaymentGatewayService;
 import com.e_commerce.b2bmarket.billing.domain.model.invoice.payment.PaymentRequest;
+import com.e_commerce.b2bmarket.billing.infrastructure.payment.B2BMarketPaymentProperties;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
@@ -21,6 +22,7 @@ public class PaymentGatewayServiceFastpayImpl implements PaymentGatewayService {
 
     private final FastpayPaymentAPIClient fastpayPaymentAPIClient;
     private final CreditCardRepository creditCardRepository;
+    private final B2BMarketPaymentProperties b2BMarketPaymentProperties;
 
     @Override
     public Payment capture(PaymentRequest request) {
@@ -48,7 +50,7 @@ public class PaymentGatewayServiceFastpayImpl implements PaymentGatewayService {
                 .zipCode(address.getZipCode())
                 .addressLine1(address.getStreet() + ", " + address.getNumber())
                 .addressLine2(address.getComplement())
-                .replyToUrl("http://example.com/webhook");
+                .replyToUrl(b2BMarketPaymentProperties.getFastpay().getWebhookUrl());
 
         switch (request.getMethod()) {
             case CREDIT_CARD -> {
