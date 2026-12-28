@@ -1,15 +1,17 @@
-package com.e_commerce.b2bmarket.billing.infrastructure.payment;
+package com.e_commerce.b2bmarket.billing.infrastructure.payment.fake;
 
 import com.e_commerce.b2bmarket.billing.domain.model.invoice.PaymentMethod;
 import com.e_commerce.b2bmarket.billing.domain.model.invoice.payment.Payment;
 import com.e_commerce.b2bmarket.billing.domain.model.invoice.payment.PaymentGatewayService;
 import com.e_commerce.b2bmarket.billing.domain.model.invoice.payment.PaymentRequest;
 import com.e_commerce.b2bmarket.billing.domain.model.invoice.payment.PaymentStatus;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
 
 @Service
+@ConditionalOnProperty(name = "B2BMarket.integrations.payment.provider", havingValue = "FAKE")
 public class PaymentGatewayServiceFakeImpl implements PaymentGatewayService {
     @Override
     public Payment capture(PaymentRequest request) {
