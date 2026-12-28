@@ -1,6 +1,6 @@
 package com.e_commerce.b2bmarket.billing.domain.model.invoice;
 
-import com.e_commerce.b2bmarket.billing.domain.model.DomainException;
+import com.e_commerce.b2bmarket.billing.domain.model.DomainEntityNotFoundException;
 
-public class InvoiceNotFoundException extends DomainException {
+public class InvoiceNotFoundException extends DomainEntityNotFoundException {
 }

@@ -52,10 +52,11 @@ class InvoiceManagementApplicationServiceIT {
     @Test
     public void shouldGenerateInvoiceWithCreditCardAsPayment(){
         UUID customerId = UUID.randomUUID();
-        CreditCard creditCard = CreditCardTestDataBuilder.aCreditCard().build();
+        CreditCard creditCard = CreditCardTestDataBuilder.aCreditCard().customerId(customerId).build();
         creditCardRepository.saveAndFlush(creditCard);
 
         GenerateInvoiceInput input = GenerateInvoiceInputTestDataBuilder.anInput().build();
+        input.setCustomerId(customerId);
 
         input.setPaymentSettings(
                 PaymentSettingsInput.builder()
