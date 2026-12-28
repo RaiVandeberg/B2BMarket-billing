@@ -23,7 +23,7 @@ public class CreditCard {
     private UUID id;
     private OffsetDateTime createdAt;
     private UUID customerId;
-    private String lastNumber;
+    private String lastNumbers;
     private String brand;
     private Integer expMonth;
     private Integer expYear;
@@ -31,7 +31,7 @@ public class CreditCard {
     private String gatewayCode;
 
     public static CreditCard brandNew(UUID customerId,
-                                      String lastNumber,
+                                      String lastNumbers,
                                       String brand,
                                       Integer expMonth,
                                       Integer expYear,
@@ -41,7 +41,7 @@ public class CreditCard {
         Objects.requireNonNull(expMonth);
         Objects.requireNonNull(expYear);
 
-        if (StringUtils.isAnyBlank(lastNumber, brand, gatewayCreditCardCode)) {
+        if (StringUtils.isAnyBlank(lastNumbers, brand, gatewayCreditCardCode)) {
             throw new IllegalArgumentException("Last number, brand and gateway code cannot be empty");
         }
 
@@ -49,7 +49,7 @@ public class CreditCard {
                 IdGenerator.generateTimeBasedUUID(),
                 OffsetDateTime.now(),
                 customerId,
-                lastNumber,
+                lastNumbers,
                 brand,
                 expMonth,
                 expYear,
